@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profi Zamkova – Zámková dlažba, ploty, múry</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sand: #e8d5b0;
+    --concrete: #c4b49a;
+    --dark: #1a1612;
+    --mid: #2e2820;
+    --rust: #c0622a;
+    --rust-bright: #e07234;
+    --stone: #6b5e4e;
+    --light: #f5ede0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background-color: var(--dark);
+    color: var(--sand);
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.5;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, #1a1612 40%, #2a1e10 100%);
+  }
+
+  .hero-bg-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 28px,
+        rgba(192,98,42,0.05) 28px,
+        rgba(192,98,42,0.05) 30px
+      );
+    pointer-events: none;
+  }
+
+  .hero-accent {
+    position: absolute;
+    right: -80px;
+    top: -80px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(192,98,42,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 60px 24px 80px;
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  .logo-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 64px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .logo-mark {
+    width: 48px;
+    height: 48px;
+    background: var(--rust);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    gap: 3px;
+    padding: 7px;
+    flex-shrink: 0;
+  }
+
+  .logo-mark span {
+    background: var(--dark);
+    display: block;
+  }
+
+  .logo-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sand);
+  }
+
+  .logo-sub {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--stone);
+    text-transform: uppercase;
+  }
+
+  .hero-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rust-bright);
+    margin-bottom: 20px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero-headline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2.8rem, 8vw, 5.2rem);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--light);
+    margin-bottom: 32px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-headline em {
+    font-style: normal;
+    color: var(--rust-bright);
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--concrete);
+    line-height: 1.65;
+    max-width: 520px;
+    margin-bottom: 48px;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  .btn-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--rust);
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 18px 36px;
+    position: relative;
+    transition: background 0.2s, transform 0.15s;
+    align-self: flex-start;
+  }
+
+  .btn-main::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    right: -5px;
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--rust);
+    transition: transform 0.15s;
+  }
+
+  .btn-main:hover {
+    background: var(--rust-bright);
+    transform: translate(-2px, -2px);
+  }
+
+  .btn-main:hover::after {
+    transform: translate(4px, 4px);
+  }
+
+  .btn-note {
+    font-size: 0.85rem;
+    color: var(--stone);
+    padding-left: 4px;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 4px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--rust) 0, var(--rust) 30px,
+      var(--dark) 30px, var(--dark) 36px
+    );
+  }
+
+  /* ─── SECTIONS ─── */
+  section {
+    padding: 80px 24px;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rust-bright);
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--light);
+    line-height: 1.05;
+    margin-bottom: 32px;
+  }
+
+  /* ─── WHY SECTION ─── */
+  .why-section {
+    background: var(--mid);
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .why-points {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .why-point {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 20px;
+    align-items: start;
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .why-point:last-child { border-bottom: none; }
+
+  .why-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--rust);
+    line-height: 1;
+    padding-top: 2px;
+  }
+
+  .why-text strong {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--light);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 4px;
+  }
+
+  .why-text p {
+    font-size: 0.95rem;
+    color: var(--concrete);
+    line-height: 1.55;
+  }
+
+  /* ─── SERVICES ─── */
+  .services-section {
+    background: var(--dark);
+  }
+
+  .services-intro {
+    font-size: 1.05rem;
+    color: var(--concrete);
+    line-height: 1.65;
+    margin-bottom: 48px;
+    max-width: 560px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .service-card {
+    background: var(--mid);
+    padding: 28px 28px 28px 24px;
+    border-left: 3px solid var(--rust);
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .service-card:hover {
+    border-color: var(--rust-bright);
+    background: #302820;
+  }
+
+  .service-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--light);
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+  }
+
+  .service-card p {
+    font-size: 0.9rem;
+    color: var(--stone);
+    line-height: 1.55;
+  }
+
+  /* ─── SITUATIONS ─── */
+  .situations-section {
+    background: linear-gradient(180deg, var(--mid) 0%, var(--dark) 100%);
+  }
+
+  .situation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 48px;
+  }
+
+  .situation-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--sand);
+    letter-spacing: 0.02em;
+  }
+
+  .situation-item::before {
+    content: '→';
+    color: var(--rust-bright);
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .situations-cta {
+    background: var(--rust);
+    padding: 28px 32px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    color: #fff;
+    letter-spacing: 0.04em;
+  }
+
+  .situations-cta a {
+    color: #fff;
+    text-decoration: none;
+    border-bottom: 2px solid rgba(255,255,255,0.4);
+  }
+
+  .situations-cta a:hover {
+    border-color: #fff;
+  }
+
+  /* ─── GALLERY ─── */
+  .gallery-section {
+    background: var(--dark);
+    padding: 80px 24px;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    margin-top: 40px;
+  }
+
+  .gallery-grid .wide {
+    grid-column: span 2;
+  }
+
+  .gallery-item {
+    background: var(--mid);
+    aspect-ratio: 4/3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px solid rgba(255,255,255,0.05);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gallery-item.wide { aspect-ratio: 16/6; }
+
+  .gallery-placeholder-icon {
+    width: 48px;
+    height: 48px;
+    opacity: 0.2;
+  }
+
+  .gallery-placeholder-icon svg { width: 100%; height: 100%; }
+
+  .gallery-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(26,22,18,0.95) 0%, transparent 100%);
+    padding: 20px 16px 14px;
+    font-size: 0.78rem;
+    color: var(--concrete);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .photo-note {
+    margin-top: 16px;
+    font-size: 0.82rem;
+    color: var(--stone);
+    font-style: italic;
+  }
+
+  /* ─── PROCESS ─── */
+  .process-section {
+    background: var(--mid);
+  }
+
+  .process-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 40px;
+  }
+
+  .process-step {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 24px;
+    align-items: start;
+    padding: 24px 0;
+    border-bottom: 1px dashed rgba(255,255,255,0.07);
+  }
+
+  .process-step:last-child { border-bottom: none; }
+
+  .step-num {
+    width: 56px;
+    height: 56px;
+    background: transparent;
+    border: 2px solid var(--rust);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1.6rem;
+    color: var(--rust-bright);
+    flex-shrink: 0;
+  }
+
+  .step-content strong {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--light);
+    letter-spacing: 0.03em;
+    margin-bottom: 4px;
+    padding-top: 12px;
+  }
+
+  .step-content p {
+    font-size: 0.9rem;
+    color: var(--concrete);
+    line-height: 1.55;
+  }
+
+  /* ─── CTA STRIP ─── */
+  .cta-strip {
+    background: var(--rust);
+    padding: 56px 24px;
+    text-align: center;
+  }
+
+  .cta-strip p {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 16px;
+  }
+
+  .cta-strip a.phone {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    line-height: 1;
+    transition: opacity 0.2s;
+  }
+
+  .cta-strip a.phone:hover { opacity: 0.85; }
+
+  .cta-strip .sub-note {
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.55);
+    margin-top: 12px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+  }
+
+  /* ─── FINAL ─── */
+  .final-section {
+    background: var(--dark);
+    padding: 80px 24px 100px;
+  }
+
+  .final-section .section-title {
+    font-size: clamp(2.4rem, 7vw, 4.5rem);
+    margin-bottom: 16px;
+  }
+
+  .final-section .lead {
+    font-size: 1.1rem;
+    color: var(--concrete);
+    margin-bottom: 48px;
+    max-width: 500px;
+    line-height: 1.6;
+  }
+
+  .final-phone {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 900;
+    color: var(--rust-bright);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    border-bottom: 3px solid var(--rust);
+    padding-bottom: 4px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .final-phone:hover {
+    color: var(--light);
+    border-color: var(--light);
+  }
+
+  .final-action-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 8px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #110e0a;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+
+  footer .f-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--stone);
+  }
+
+  footer .f-phone {
+    font-size: 0.9rem;
+    color: var(--rust);
+  }
+
+  footer .f-phone a {
+    color: var(--rust);
+    text-decoration: none;
+  }
+
+  /* ─── INLINE CTA ─── */
+  .inline-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    border: 2px solid var(--rust);
+    color: var(--rust-bright);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 14px 28px;
+    transition: all 0.2s;
+    margin-top: 32px;
+  }
+
+  .inline-cta:hover {
+    background: var(--rust);
+    color: #fff;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (min-width: 600px) {
+    .services-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .gallery-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .gallery-grid .wide {
+      grid-column: span 3;
+    }
+    .btn-main { font-size: 1.7rem; }
+  }
+
+  @media (min-width: 900px) {
+    section { padding: 100px 24px; }
+    .hero-content { padding: 80px 24px 100px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════
+     HERO
+═══════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-content">
+
+    <div class="logo-bar">
+      <div class="logo-mark">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+      </div>
+      <div>
+        <div class="logo-name">Profi Zamkova</div>
+        <div class="logo-sub">Záhradné & stavebné práce</div>
+      </div>
+    </div>
+
+    <div class="hero-tag">— Okolie Slovenska · Rýchlo · Bez komplikácií</div>
+
+    <h1 class="hero-headline">
+      Potrebujete spraviť<br>
+      dlažbu okolo domu<br>
+      a <em>nechcete to riešiť</em><br>
+      3 týždne?
+    </h1>
+
+    <p class="hero-sub">
+      Zavolajte raz. Prídeme, pozrieme sa na to, dohodneme sa.<br>
+      Žiadne čakanie na ponuky, žiadne výhovorky.<br>
+      Keď vieme robiť, ideme.
+    </p>
+
+    <div class="hero-cta">
+      <a href="tel:0919026033" class="btn-main">
+        ☎ Zavolajte: 0919026033
+      </a>
+      <span class="btn-note">Voláme späť aj keď nezastaneme</span>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════
+     WHY DIFFERENT
+═══════════════════════════════════ -->
+<section class="why-section">
+  <div class="container">
+    <div class="section-tag">— Prečo my</div>
+    <h2 class="section-title">Toto nie je<br>bežná firma</h2>
+
+    <div class="why-points">
+
+      <div class="why-point">
+        <div class="why-num">01</div>
+        <div class="why-text">
+          <strong>Robíme komplet</strong>
+          <p>Nemusíte si hľadať troch rôznych ľudí. Dlažba, obrubníky, plot, drenáž – všetko sme my. Jeden hovor, jedna dohoda, jedna starosť menej.</p>
+        </div>
+      </div>
+
+      <div class="why-point">
+        <div class="why-num">02</div>
+        <div class="why-text">
+          <strong>Prídeme a pozrieme</strong>
+          <p>Nerobíme ceny zo vzduchu. Prídeme na miesto, pozrieme si to naživo a povieme vám rovnú sumu. Bez prekvapení potom.</p>
+        </div>
+      </div>
+
+      <div class="why-point">
+        <div class="why-num">03</div>
+        <div class="why-text">
+          <strong>Hovoríme rovno</strong>
+          <p>Ak niečo nejde urobiť dobre, povieme vám to vopred. Radšej strátite zákazku my, ako vy zbytočné peniaze.</p>
+        </div>
+      </div>
+
+      <div class="why-point">
+        <div class="why-num">04</div>
+        <div class="why-text">
+          <strong>Termín = termín</strong>
+          <p>Ak sme sa dohodli, tak prídeme. Nie "možno v piatok, možno cez víkend". Dohodnutý deň, dohodnutý čas.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     SERVICES
+═══════════════════════════════════ -->
+<section class="services-section">
+  <div class="container">
+    <div class="section-tag">— Čo robíme</div>
+    <h2 class="section-title">Všetko okolo<br>dvora a pozemku</h2>
+
+    <p class="services-intro">
+      Väčšina zákazníkov príde s jednou vecou a skončí s tromi.<br>
+      Lebo ked sme tu, má zmysel to spraviť naraz.
+    </p>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <h3>Zámková dlažba</h3>
+        <p>Príjazd, terasa, chodník, dvor. Dobre uložená dlažba vydrží desiatky rokov. Zlá sa krúti po druhej zime. Robíme to poriadne.</p>
+      </div>
+
+      <div class="service-card">
+        <h3>Obrubníky</h3>
+        <p>Lemujú jazdy, záhony, chodníky. Držia všetko na mieste. Malá vec, ktorá robí veľký poriadok.</p>
+      </div>
+
+      <div class="service-card">
+        <h3>Ploty</h3>
+        <p>Murovaný základ, stĺpy, plotové dielce. Od ulice po záhradný plot. Staviame pevne, nie na rok.</p>
+      </div>
+
+      <div class="service-card">
+        <h3>Oporné múry</h3>
+        <p>Svah, terénny skok, nestabilná zemina – oporný múr to vydrží a udrží. Navrhujeme podľa miesta, nie podľa šablóny.</p>
+      </div>
+
+      <div class="service-card">
+        <h3>Drenáže</h3>
+        <p>Voda na dvore po každom daždi? To nie je normálne a riešenie existuje. Odvedieme ju tam, kde nemá čo škodiť.</p>
+      </div>
+
+      <div class="service-card">
+        <h3>Búracie práce</h3>
+        <p>Starý múr, betón, základy. Odídeme s tým, čo sme zbúrali. Priestor máte čistý, vy máte pokoj.</p>
+      </div>
+
+    </div>
+
+    <a href="tel:0919026033" class="inline-cta">
+      ☎ Opýtajte sa: 0919026033
+    </a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════
+     SITUATIONS
+═══════════════════════════════════ -->
+<section class="situations-section">
+  <div class="container">
+    <div class="section-tag">— Poznáte to?</div>
+    <h2 class="section-title">Váš prípad<br>je tu niekde</h2>
+
+    <div class="situation-list">
+      <div class="situation-item">Dvor plný kaluží po každom daždi?</div>
+      <div class="situation-item">Príjazd k domu stále rozbitý a blato na autách?</div>
+      <div class="situation-item">Plot sa naklonil alebo chýba celý?</div>
+      <div class="situation-item">Svah sa pomaly sype a nemáte čas to riešiť?</div>
+      <div class="situation-item">Terasa, ktorá ešte len má byť?</div>
+      <div class="situation-item">Búraček, po ktorom zostal neporiadok?</div>
+      <div class="situation-item">Chcete to hotové pred letom?</div>
+    </div>
+
+    <div class="situations-cta">
+      Stačí zavolať: <a href="tel:0919026033">0919026033</a><br>
+      <span style="font-size:1rem; font-weight:400; opacity:0.75; text-transform: none; letter-spacing: 0;">Povieme vám rovno, či to vieme spraviť a kedy.</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     GALLERY
+═══════════════════════════════════ -->
+<section class="gallery-section">
+  <div class="container">
+    <div class="section-tag">— Fotky z realizácií</div>
+    <h2 class="section-title">Ukážeme, čo sme<br>robili</h2>
+
+    <div class="gallery-grid">
+      <div class="gallery-item wide">
+        <div class="gallery-placeholder-icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="10" width="40" height="28" rx="2" stroke="white" stroke-width="2"/>
+            <circle cx="18" cy="22" r="5" stroke="white" stroke-width="2"/>
+            <path d="M4 32l10-10 8 8 6-6 16 14" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="gallery-caption">Realizácia zámkovej dlažby – príjazd + terasa</div>
+      </div>
+
+      <div class="gallery-item">
+        <div class="gallery-placeholder-icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="10" width="40" height="28" rx="2" stroke="white" stroke-width="2"/>
+            <circle cx="18" cy="22" r="5" stroke="white" stroke-width="2"/>
+            <path d="M4 32l10-10 8 8 6-6 16 14" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="gallery-caption">Murovaný plot – realizácia u zákazníka</div>
+      </div>
+
+      <div class="gallery-item">
+        <div class="gallery-placeholder-icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="10" width="40" height="28" rx="2" stroke="white" stroke-width="2"/>
+            <circle cx="18" cy="22" r="5" stroke="white" stroke-width="2"/>
+            <path d="M4 32l10-10 8 8 6-6 16 14" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="gallery-caption">Oporný múr – pred a po</div>
+      </div>
+
+      <div class="gallery-item">
+        <div class="gallery-placeholder-icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="10" width="40" height="28" rx="2" stroke="white" stroke-width="2"/>
+            <circle cx="18" cy="22" r="5" stroke="white" stroke-width="2"/>
+            <path d="M4 32l10-10 8 8 6-6 16 14" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="gallery-caption">Drenáž – riešenie problému s vodou</div>
+      </div>
+
+      <div class="gallery-item">
+        <div class="gallery-placeholder-icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="10" width="40" height="28" rx="2" stroke="white" stroke-width="2"/>
+            <circle cx="18" cy="22" r="5" stroke="white" stroke-width="2"/>
+            <path d="M4 32l10-10 8 8 6-6 16 14" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="gallery-caption">Obrubníky + záhradný chodník</div>
+      </div>
+    </div>
+
+    <p class="photo-note">* Tu budú vaše fotky z realizácií – doplňte ich pred spustením stránky</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     CTA STRIP
+═══════════════════════════════════ -->
+<div class="cta-strip">
+  <p>Nezávazný telefonát, bez záväzkov</p>
+  <a href="tel:0919026033" class="phone">0919026033</a>
+  <p class="sub-note">Zavolajte kedy vám to vyhovuje — ráno, poobede, aj večer</p>
+</div>
+
+<!-- ═══════════════════════════════════
+     PROCESS
+═══════════════════════════════════ -->
+<section class="process-section">
+  <div class="container">
+    <div class="section-tag">— Ako to funguje</div>
+    <h2 class="section-title">Štyri kroky.<br>A máte hotovo.</h2>
+
+    <div class="process-steps">
+
+      <div class="process-step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <strong>Zavoláte nám</strong>
+          <p>Poviete nám čo chcete spraviť, kde to je a koľko plochy to hrublo má. To nám stačí na začiatok. Číslo: <a href="tel:0919026033" style="color:var(--rust-bright);text-decoration:none;font-weight:700;">0919026033</a></p>
+        </div>
+      </div>
+
+      <div class="process-step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <strong>Prídeme sa pozrieť</strong>
+          <p>Dohodíme čas, prídeme na miesto. Naživo to vidíme lepšie ako z telefónu. Rovno vám povieme cenu a reálny termín.</p>
+        </div>
+      </div>
+
+      <div class="process-step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <strong>Robíme</strong>
+          <p>V dohodnutý deň sme tam. Materiál, technika, ľudia – to je na nás. Vy len sledujete, ako to rastie.</p>
+        </div>
+      </div>
+
+      <div class="process-step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <strong>Hotovo. Odídeme čisto.</strong>
+          <p>Po nás zostane len to, čo sme mali spraviť. Zvyšok odvezieme. Dvor váš, starosť preč.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <a href="tel:0919026033" class="inline-cta" style="margin-top:48px;">
+      ☎ Začnite krokom 1: 0919026033
+    </a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════
+     FINAL PUSH
+═══════════════════════════════════ -->
+<section class="final-section">
+  <div class="container">
+    <div class="section-tag">— Záver, jasný a krátky</div>
+    <h2 class="section-title">
+      Neriešte to<br>
+      sami. Zavolajte<br>
+      raz.
+    </h2>
+
+    <p class="lead">
+      Väčšina ľudí odkladá takéto veci mesiace.<br>
+      Potom to the volajú v lete, keď je termín za 6 týždňov.<br><br>
+      Nezačínajte tak. Zavolajte teraz, kým sú voľné termíny.
+    </p>
+
+    <div class="final-action-label">Zavolajte priamo:</div>
+    <a href="tel:0919026033" class="final-phone">0919026033</a>
+
+    <p style="margin-top: 32px; font-size: 0.9rem; color: var(--stone); max-width: 420px; line-height:1.6;">
+      Profi Zamkova · Zámková dlažba, obrubníky, ploty,<br>
+      oporné múry, drenáže, búracie práce
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     FOOTER
+═══════════════════════════════════ -->
+<footer>
+  <div class="f-name">Profi Zamkova</div>
+  <div class="f-phone"><a href="tel:0919026033">0919026033</a></div>
+</footer>
+
+</body>
+</html>
